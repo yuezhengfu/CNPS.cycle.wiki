@@ -1,9 +1,11 @@
 Welcome to the CNPS.cycle wiki！
 
 
-前言
+Introduction
 --------------------------------------------------------
 
-生物地球化学循环是维持地球上生态平衡、影响气候和环境、支持食物生产和维护生命的关键因素。近年来，随着全球气候变化、生态系统退化和环境污染等问题的不断升级，对于生物地球化学循环的深入研究变得尤为迫切。宏基因组学技术的发展为元素循环分析带来了全新的机遇，然而复杂的生物信息学分析过程令大部分初学者望而却步，如何开发一个自动化程度高且可视化多样的元素循环基因和功能微生物分析平台是亟需解决的难题。
+The biogeochemical cycles play a pivotal role in sustaining terrestrial ecosystems, exerting influence on climate dynamics, affecting environmental conditions, supporting agricultural productivity, and upholding the overall vitality of life on Earth. In the face of escalating challenges such as global climate change, ecological system degradation, and environmental contamination, there is an imperative to conduct thorough investigations into the intricacies of biogeochemical cycles.
 
-我们通过梳理文献中报道的碳、氮、磷和硫元素循环过程及相关功能基因，开发了以R语言为基础的碳、氮、磷、硫循环分析R包“CNPS.cycle”，该软件包正在发展，我们会持续更新和升级分析流程，欢迎大家建言献策。
+The advancement of metagenomics technology presents a novel avenue for elemental cycling analysis. However, the intricate bioinformatics analysis procedures associated with this technology pose a formidable barrier for novices. Addressing the need for a highly automated and visually diverse platform for the analysis of elemental cycling genes and functional microorganisms has become a pressing concern.
+
+Through a comprehensive review of literature detailing carbon, nitrogen, phosphorus, and sulfur cycling processes along with their associated functional genes, we have developed the 'CNPS.cycle' R package. This software package is currently in active development, with ongoing efforts to enhance and refine the analytical workflow. Constructive feedback and insights from the scientific community are warmly welcomed.
