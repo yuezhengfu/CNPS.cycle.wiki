@@ -654,24 +654,24 @@ dev.off()
 ```
 
 # N cycle
-## 提取与N cycle有关的子数据
+## Extract sub-data
 ```{r}
-#与N cycle有关的KO号
+#KO numbers related to the nitrogen cycle
 N <- c("K00370","K00371","K00374","K02567","K02568","K00362","K00363","K03385",
        "K15876","K00367","K00372","K00366","K00368","K15864","K04561","K02305",
        "K00376","K02588","K02586","K02591","K10944","K10945","K10946","K10535",
        "K05601","K20932","K20933","K20934","K20935","K01915","K00265","K00266",
        "K00264","K00284","K00260","K15371","K00261","K00262","K01455","K01501",
        "K01725","K00926","K00549","K02575","K15576","K15577","K15578","K15579")
-#提取N cycle有关的KO丰度信息表
+#Extract abundance information
 N.ko <- ko[rownames(ko) %in% N,]
 write.table(N.ko,file = "Results/Nitrogen/Gene/Abundance/N_cycle_ko_abun.txt",sep = "\t")
-#按照18个氮循环过程合并KO丰度信息表
+#Merge abundance information tables for KO related to the 18 nitrogen cycling processes
 N.abundance <- Ncyc.abundance(ko)
 write.table(N.abundance,file = "Results/Nitrogen/Gene/Abundance/N_cycle_gene_abun.txt",
             sep = "\t",row.names = FALSE)
 ```
-## 按样品分组绘制氮循环丰度热图和差异性检验
+## Generate a heat map of nitrogen cycling abundance grouped by samples and perform differential analysis
 ```{r}
 dir.create("Results/Nitrogen/Gene/Heatmap")
 result <- abun.heatmap.g(N.abundance,group,Group_numb)
@@ -682,7 +682,7 @@ dev.off()
 write.table(result[[1]],"Results/Nitrogen/Gene/Heatmap/Diff_N_gene_test.txt",sep = "\t",
             row.names = FALSE)
 ```
-## 氮循环差异基因分析和可视化
+## Differential gene analysis for the nitrogen cycle and visualization
 ```{r}
 dir.create("Results/Nitrogen/Gene/Cycle image")
 result <- fold.change(N.abundance,group)
@@ -693,9 +693,9 @@ pdf(file = "Results/Nitrogen/Gene/Cycle image/Gene_fold_change.pdf",
 result[[3]]
 dev.off()
 ```
-## 氮循环模式图可视化
+## Visualization of the nitrogen cycle pathway diagram
 ```{r}
-#提取18个氮循环类别的热图子集
+#Subset of the heat map for the 18 categories of the nitrogen cycle
 NU.NO3 <- result[[2]] + ylim("Nitrate uptake")
 NU.NO2 <- result[[2]] + ylim("Nitrite uptake")
 NU.NH4 <- result[[2]] + ylim("Ammonia uptake")
@@ -715,7 +715,7 @@ ANR.NO2.NH4 <- result[[2]] + ylim("Assimilatory nitrate reduction, nitrite to am
 Anammox.NH4.N2H4 <- result[[2]] + ylim("Anammox, ammonia to hydrazine")
 Anammox.N2H4.N2 <- result[[2]] + ylim("Anammox, hydrazine to nitrogen")
 
-#绘制氮循环模式图
+#The nitrogen cycle pathway diagram
 N.img <- system.file("data", "Ncyc.pdf", package = "CNPS.cycle")
 pdf("Results/Nitrogen/Gene/Cycle image/N_cyc_fold_change.pdf",width = 13,height = 7)
 gg <- ggplot()
@@ -794,15 +794,14 @@ if (rowSums(N.abundance[13,2:ncol(N.abundance)]) > 0) {
 }
 dev.off()
 ```
-## 氮循环基因宿主微生物的相对丰度统计
+## Relative abundance analysis of host-associated microbiota
 ```{r}
-#检查输入数据中是否存在来自预定义类别的氮循环基因 ID
-#返回一个二进制向量，指示每个类别存在 (1) 或不存在 (0)
+
 Ncyc.h <- Ncyc.host(Gene)
 
 dir.create("Results/Nitrogen/Host_relative_Group")
 
-#Dissimilatory nitrate reduction, nitrate to nitrite宿主统计
+#Dissimilatory nitrate reduction, nitrate to nitrite
 if (rowSums(N.abundance[1,2:ncol(N.abundance)]) > 0 & Ncyc.h[1] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/DNR.NO3.NO2")
   DNR.NO3.NO2 <- DNR.NO3.NO2(Gene,tax,abundance,group)
@@ -814,7 +813,7 @@ if (rowSums(N.abundance[1,2:ncol(N.abundance)]) > 0 & Ncyc.h[1] == 1) {
   write.csv(DNR.NO3.NO2[[6]],file = "Results/Nitrogen/Host_relative_Group/DNR.NO3.NO2/DNR.NO3.NO2_species.csv")
 }
 
-#Dissimilatory nitrate reduction, nitrite to ammonia宿主统计
+#Dissimilatory nitrate reduction, nitrite to ammonia
 if (rowSums(N.abundance[2,2:ncol(N.abundance)]) > 0 & Ncyc.h[2] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/DNR.NO2.NH4")
   DNR.NO2.NH4 <- DNR.NO2.NH4(Gene,tax,abundance,group)
@@ -826,7 +825,7 @@ if (rowSums(N.abundance[2,2:ncol(N.abundance)]) > 0 & Ncyc.h[2] == 1) {
   write.csv(DNR.NO2.NH4[[6]],file = "Results/Nitrogen/Host_relative_Group/DNR.NO2.NH4/DNR.NO2.NH4_species.csv")
 }
 
-#Assimilatory nitrate reduction, nitrate to nitrite宿主统计
+#Assimilatory nitrate reduction, nitrate to nitrite
 #if (rowSums(N.abundance[3,2:ncol(N.abundance)]) > 0 & Ncyc.h[3] == 1) {
 #  dir.create("Results/Nitrogen/Host_relative_Group/ANR.NO3.NO2")
 #  ANR.NO3.NO2 <- ANR.NO3.NO2(Gene,tax,abundance,group)
@@ -838,7 +837,7 @@ if (rowSums(N.abundance[2,2:ncol(N.abundance)]) > 0 & Ncyc.h[2] == 1) {
 #  write.csv(ANR.NO3.NO2[[6]],file = "Results/Nitrogen/Host_relative_Group/ANR.NO3.NO2/ANR.NO3.NO2_species.csv")
 #}
 
-#Assimilatory nitrate reduction, nitrite to ammonia宿主统计
+#Assimilatory nitrate reduction, nitrite to ammonia
 #if (rowSums(N.abundance[4,2:ncol(N.abundance)]) > 0 & Ncyc.h[4] == 1) {
 #  dir.create("Results/Nitrogen/Host_relative_Group/ANR.NO2.NH4")
 #  ANR.NO2.NH4 <- ANR.NO2.NH4(Gene,tax,abundance,group)
@@ -850,7 +849,7 @@ if (rowSums(N.abundance[2,2:ncol(N.abundance)]) > 0 & Ncyc.h[2] == 1) {
 #  write.csv(ANR.NO2.NH4[[6]],file = "Results/Nitrogen/Host_relative_Group/ANR.NO2.NH4/ANR.NO2.NH4_species.csv")
 #}
 
-#Denitrification, nitrite to nitric oxide宿主统计
+#Denitrification, nitrite to nitric oxide
 if (rowSums(N.abundance[5,2:ncol(N.abundance)]) > 0 & Ncyc.h[5] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/Denitrification.NO2.NO")
   Denitrification.NO2.NO <- Denitrification.NO2.NO(Gene,tax,abundance,group)
@@ -862,7 +861,7 @@ if (rowSums(N.abundance[5,2:ncol(N.abundance)]) > 0 & Ncyc.h[5] == 1) {
   write.csv(Denitrification.NO2.NO[[6]],file = "Results/Nitrogen/Host_relative_Group/Denitrification.NO2.NO/Denitrification.NO2.NO_species.csv")
 }
 
-#Denitrification, nitric oxide to nitrous oxide宿主统计
+#Denitrification, nitric oxide to nitrous oxide
 if (rowSums(N.abundance[6,2:ncol(N.abundance)]) > 0 & Ncyc.h[6] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/Denitrification.NO.N2O")
   Denitrification.NO.N2O <- Denitrification.NO.N2O(Gene,tax,abundance,group)
@@ -874,7 +873,7 @@ if (rowSums(N.abundance[6,2:ncol(N.abundance)]) > 0 & Ncyc.h[6] == 1) {
   write.csv(Denitrification.NO.N2O[[6]],file = "Results/Nitrogen/Host_relative_Group/Denitrification.NO.N2O/Denitrification.NO.N2O_species.csv")
 }
 
-#Denitrification, nitrous oxide to nitrogen宿主统计
+#Denitrification, nitrous oxide to nitrogen
 if (rowSums(N.abundance[7,2:ncol(N.abundance)]) > 0 & Ncyc.h[7] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/Denitrification.N2O.N2")
   Denitrification.N2O.N2 <- Denitrification.N2O.N2(Gene,tax,abundance,group)
@@ -886,7 +885,7 @@ if (rowSums(N.abundance[7,2:ncol(N.abundance)]) > 0 & Ncyc.h[7] == 1) {
   write.csv(Denitrification.N2O.N2[[6]],file = "Results/Nitrogen/Host_relative_Group/Denitrification.N2O.N2/Denitrification.N2O.N2_species.csv")
 }
 
-#Nitrogen fixation, nitrogen to ammonia宿主统计
+#Nitrogen fixation, nitrogen to ammonia
 if (rowSums(N.abundance[8,2:ncol(N.abundance)]) > 0 & Ncyc.h[8] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/NF.N2.NH4")
   NF.N2.NH4 <- NF.N2.NH4(Gene,tax,abundance,group)
@@ -898,7 +897,7 @@ if (rowSums(N.abundance[8,2:ncol(N.abundance)]) > 0 & Ncyc.h[8] == 1) {
   write.csv(NF.N2.NH4[[6]],file = "Results/Nitrogen/Host_relative_Group/NF.N2.NH4/NF.N2.NH4_species.csv")
 }
 
-#Nitrification, hydroxylamine to ammonia宿主统计
+#Nitrification, hydroxylamine to ammonia
 if (rowSums(N.abundance[11,2:ncol(N.abundance)]) > 0 & Ncyc.h[11] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/Nitrification.NH2OH.NH4")
   Nitrification.NH2OH.NH4 <- Nitrification.NH2OH.NH4(Gene,tax,abundance,group)
@@ -910,7 +909,7 @@ if (rowSums(N.abundance[11,2:ncol(N.abundance)]) > 0 & Ncyc.h[11] == 1) {
   write.csv(Nitrification.NH2OH.NH4[[6]],file = "Results/Nitrogen/Host_relative_Group/Nitrification.NH2OH.NH4/Nitrification.NH2OH.NH4_species.csv")
 }
 
-#Nitrification, ammonia to hydroxylamine宿主统计
+#Nitrification, ammonia to hydroxylamine
 #if (rowSums(N.abundance[9,2:ncol(N.abundance)]) > 0 & Ncyc.h[9] == 1) {
 #  dir.create("Results/Nitrogen/Host_relative_Group/Nitrification.NH4.NH2OH")
 #  Nitrification.NH4.NH2OH <- Nitrification.NH4.NH2OH(Gene,tax,abundance,group)
@@ -922,7 +921,7 @@ if (rowSums(N.abundance[11,2:ncol(N.abundance)]) > 0 & Ncyc.h[11] == 1) {
 #  write.csv(Nitrification.NH4.NH2OH[[6]],file = "Results/Nitrogen/Host_relative_Group/Nitrification.NH4.NH2OH/Nitrification.NH4.NH2OH_species.csv")
 #}
 
-#Nitrification, hydroxylamine to nitrite宿主统计
+#Nitrification, hydroxylamine to nitrite
 if (rowSums(N.abundance[10,2:ncol(N.abundance)]) > 0 & Ncyc.h[10] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/Nitrification.NH2OH.NO2")
   Nitrification.NH2OH.NO2 <- Nitrification.NH2OH.NO2(Gene,tax,abundance,group)
@@ -934,7 +933,7 @@ if (rowSums(N.abundance[10,2:ncol(N.abundance)]) > 0 & Ncyc.h[10] == 1) {
   write.csv(Nitrification.NH2OH.NO2[[6]],file = "Results/Nitrogen/Host_relative_Group/Nitrification.NH2OH.NO2/Nitrification.NH2OH.NO2_species.csv")
 }
 
-#Nitrogen assimilation, ammonia to organ-N宿主统计
+#Nitrogen assimilation, ammonia to organ-N
 if (rowSums(N.abundance[14,2:ncol(N.abundance)]) > 0 & Ncyc.h[14] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/NA.NH4.ON")
   NA.NH4.ON <- NA.NH4.ON(Gene,tax,abundance,group)
@@ -946,7 +945,7 @@ if (rowSums(N.abundance[14,2:ncol(N.abundance)]) > 0 & Ncyc.h[14] == 1) {
   write.csv(NA.NH4.ON[[6]],file = "Results/Nitrogen/Host_relative_Group/NA.NH4.ON/NA.NH4.ON_species.csv")
 }
 
-#Nitrogen mineralization, organ-N to ammonia宿主统计
+#Nitrogen mineralization, organ-N to ammonia
 if (rowSums(N.abundance[15,2:ncol(N.abundance)]) > 0 & Ncyc.h[15] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/NM.ON.NH4")
   NM.ON.NH4 <- NM.ON.NH4(Gene,tax,abundance,group)
@@ -958,7 +957,7 @@ if (rowSums(N.abundance[15,2:ncol(N.abundance)]) > 0 & Ncyc.h[15] == 1) {
   write.csv(NM.ON.NH4[[6]],file = "Results/Nitrogen/Host_relative_Group/NM.ON.NH4/NM.ON.NH4_species.csv")
 }
 
-#Nitrate uptake宿主统计
+#Nitrate uptake
 if (rowSums(N.abundance[18,2:ncol(N.abundance)]) > 0 & Ncyc.h[18] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/NU.NO3")
   NU.NO3 <- NU.NO3(Gene,tax,abundance,group)
@@ -970,7 +969,7 @@ if (rowSums(N.abundance[18,2:ncol(N.abundance)]) > 0 & Ncyc.h[18] == 1) {
   write.csv(NU.NO3[[6]],file = "Results/Nitrogen/Host_relative_Group/NU.NO3/NU.NO3_species.csv")
 }
 
-#Nitrite uptake宿主统计
+#Nitrite uptake
 if (rowSums(N.abundance[17,2:ncol(N.abundance)]) > 0 & Ncyc.h[17] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/NU.NO2")
   NU.NO2 <- NU.NO2(Gene,tax,abundance,group)
@@ -982,7 +981,7 @@ if (rowSums(N.abundance[17,2:ncol(N.abundance)]) > 0 & Ncyc.h[17] == 1) {
   write.csv(NU.NO2[[6]],file = "Results/Nitrogen/Host_relative_Group/NU.NO2/NU.NO2_species.csv")
 }
 
-#Ammonia uptake宿主统计
+#Ammonia uptake
 if (rowSums(N.abundance[16,2:ncol(N.abundance)]) > 0 & Ncyc.h[16] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/NU.NH4")
   NU.NH4 <- NU.NH4(Gene,tax,abundance,group)
@@ -994,7 +993,7 @@ if (rowSums(N.abundance[16,2:ncol(N.abundance)]) > 0 & Ncyc.h[16] == 1) {
   write.csv(NU.NH4[[6]],file = "Results/Nitrogen/Host_relative_Group/NU.NH4/NU.NH4_species.csv")
 }
 
-#Anammox, ammonia to hydrazine宿主统计
+#Anammox, ammonia to hydrazine
 if (rowSums(N.abundance[12,2:ncol(N.abundance)]) > 0 & Ncyc.h[12] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/Anammox.NH4.N2H4")
   Anammox.NH4.N2H4 <- Anammox.NH4.N2H4(Gene,tax,abundance,group)
@@ -1006,7 +1005,7 @@ if (rowSums(N.abundance[12,2:ncol(N.abundance)]) > 0 & Ncyc.h[12] == 1) {
   write.csv(Anammox.NH4.N2H4[[6]],file = "Results/Nitrogen/Host_relative_Group/Anammox.NH4.N2H4/Anammox.NH4.N2H4_species.csv")
 }
 
-#Anammox, hydrazine to nitrogen宿主统计
+#Anammox, hydrazine to nitrogen
 if (rowSums(N.abundance[13,2:ncol(N.abundance)]) > 0 & Ncyc.h[13] == 1) {
   dir.create("Results/Nitrogen/Host_relative_Group/Anammox.N2H4.N2")
   Anammox.N2H4.N2 <- Anammox.N2H4.N2(Gene,tax,abundance,group)
@@ -1018,7 +1017,7 @@ if (rowSums(N.abundance[13,2:ncol(N.abundance)]) > 0 & Ncyc.h[13] == 1) {
   write.csv(Anammox.N2H4.N2[[6]],file = "Results/Nitrogen/Host_relative_Group/Anammox.N2H4.N2/Anammox.N2H4.N2_species.csv")
 }
 ```
-## 氮循环宿主统计结果的可视化
+## Visualization of host-associated microbiota
 ```{r}
 #DNR.NO3.NO2
 if (rowSums(N.abundance[1,2:ncol(N.abundance)]) > 0 & Ncyc.h[1] == 1) {
@@ -1880,7 +1879,7 @@ pheatmap(df,fontsize = 30,cluster_rows = FALSE,fontface = "bold",cluster_cols = 
          display_numbers = df1,number_color = "black",border_color = "black",
          filename = "Results/Nitrogen/Host_relative_Group/Legend_relative_Group.pdf",width = 7,height = 2)
 ```
-## 氮循环β多样性分析及可视化
+## β-diversity analysis and visualization of the nitrogen cycle
 ```{r}
 cbbPalette <- c("#B2182B","#56B4E9","#E69F00","#009E73","#F0E442","#0072B2",
                 "#D55E00","#CC79A7","#CC6666","#9999CC","#66CC99","#99999",
