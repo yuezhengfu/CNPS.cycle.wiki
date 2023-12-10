@@ -83,21 +83,21 @@ dir.create("Results/Sulfur/Gene/Abundance")
 ```
 
 # C cycle
-## 提取与C cycle有关的子数据
+## Extract sub-data
 ```{r}
-#与C cycle有关的KO号
+#KO numbers related to the carbon cycle
 C <- c("K00855","K01061","K01602","K08684","K02256","K02262","K02274","K02276",
        "K00174","K00175","K00244","K01648","K00194","K00197","K03518","K03519",
        "K03520","K00016","K00400","K00401")
-#提取C cycle有关的KO丰度信息表
+#Extract abundance information
 C.ko <- ko[rownames(ko) %in% C,]
 write.table(C.ko,file = "Results/Carbon/Gene/Abundance/C_cycle_ko_abun.txt",sep = "\t")
-#按照7个碳循环过程合并KO丰度信息表
+#Merge abundance information tables for KO related to the seven carbon cycling processes
 C.abundance <- Ccyc.abundance(ko)
 write.table(C.abundance,file = "Results/Carbon/Gene/Abundance/C_cycle_gene_abun.txt",
             sep = "\t",row.names = FALSE)
 ```
-## 按样品分组绘制碳循环丰度热图和差异性检验
+## Generate a heat map of carbon cycling abundance grouped by samples and perform differential analysis
 ```{r}
 dir.create("Results/Carbon/Gene/Heatmap")
 result <- abun.heatmap.g(C.abundance,group,Group_numb)
@@ -108,7 +108,7 @@ dev.off()
 write.table(result[[1]],"Results/Carbon/Gene/Heatmap/Diff_C_gene_test.txt",sep = "\t",
             row.names = FALSE)
 ```
-## 碳循环差异基因分析和可视化
+## Differential gene analysis for the carbon cycle and visualization
 ```{r}
 dir.create("Results/Carbon/Gene/Cycle image")
 result <- fold.change(C.abundance,group)
@@ -119,9 +119,9 @@ pdf(file = "Results/Carbon/Gene/Cycle image/Gene_fold_change.pdf",
 result[[3]]
 dev.off()
 ```
-## 碳循环模式图可视化
+## Visualization of the carbon cycle pathway diagram
 ```{r}
-#提取7个碳循环类别的热图子集
+#Subset of the heat map for the seven categories of the carbon cycle
 ACF <- result[[2]] + ylim("Aerobic C fixation")
 ACH4O <- result[[2]] + ylim("Aerobic CH4 oxidation")
 AR <- result[[2]] + ylim("Aerobic respiration")
@@ -129,7 +129,7 @@ AnCF <- result[[2]] + ylim("Anaerobic C fixation")
 COo <- result[[2]] + ylim("CO oxidation")
 Fer <- result[[2]] + ylim("Fermentation")
 Meth <- result[[2]] + ylim("Methanogenesis")
-#绘制碳循环模式图
+#The carbon cycle pathway diagram
 C.img <- system.file("data", "Ccyc.pdf", package = "CNPS.cycle")
 pdf("Results/Carbon/Gene/Cycle image/C_cyc_fold_change.pdf",width = 13,height = 7)
 gg <- ggplot()
@@ -164,15 +164,14 @@ if (rowSums(C.abundance[7,2:ncol(C.abundance)]) > 0) {
 }
 dev.off()
 ```
-## 碳循环基因宿主微生物的相对丰度统计
+## Relative abundance analysis of host-associated microbiota
 ```{r}
-#检查输入数据中是否存在来自预定义类别的碳循环基因 ID
-#返回一个二进制向量，指示每个类别存在 (1) 或不存在 (0)
+
 Ccyc.h <- Ccyc.host(Gene)
 
 dir.create("Results/Carbon/Host_relative_Group")
 
-#Aerobic C fixation宿主统计
+#Aerobic C fixation
 if (rowSums(C.abundance[1,2:ncol(C.abundance)]) > 0 & Ccyc.h[1] == 1) {
   dir.create("Results/Carbon/Host_relative_Group/ACF")
   ACF <- ACF(Gene,tax,abundance,group)
@@ -184,7 +183,7 @@ if (rowSums(C.abundance[1,2:ncol(C.abundance)]) > 0 & Ccyc.h[1] == 1) {
   write.csv(ACF[[6]],file = "Results/Carbon/Host_relative_Group/ACF/ACF_species.csv")
 }
 
-#Aerobic CH4 oxidation宿主统计
+#Aerobic CH4 oxidation
 if (rowSums(C.abundance[2,2:ncol(C.abundance)]) > 0 & Ccyc.h[2] == 1) {
   dir.create("Results/Carbon/Host_relative_Group/ACH4O")
   ACH4O <- ACH4O(Gene,tax,abundance,group)
@@ -196,7 +195,7 @@ if (rowSums(C.abundance[2,2:ncol(C.abundance)]) > 0 & Ccyc.h[2] == 1) {
   write.csv(ACH4O[[6]],file = "Results/Carbon/Host_relative_Group/ACH4O/ACH4O_species.csv")
 }
 
-#Aerobic respiration宿主统计
+#Aerobic respiration
 if (rowSums(C.abundance[3,2:ncol(C.abundance)]) > 0 & Ccyc.h[3] == 1) {
   dir.create("Results/Carbon/Host_relative_Group/AR")
   AR <- AR(Gene,tax,abundance,group)
@@ -208,7 +207,7 @@ if (rowSums(C.abundance[3,2:ncol(C.abundance)]) > 0 & Ccyc.h[3] == 1) {
   write.csv(AR[[6]],file = "Results/Carbon/Host_relative_Group/AR/AR_species.csv")
 }
 
-#Anaerobic C fixation宿主统计
+#Anaerobic C fixation
 if (rowSums(C.abundance[4,2:ncol(C.abundance)]) > 0 & Ccyc.h[4] == 1) {
   dir.create("Results/Carbon/Host_relative_Group/AnCF")
   AnCF <- AnCF(Gene,tax,abundance,group)
@@ -220,7 +219,7 @@ if (rowSums(C.abundance[4,2:ncol(C.abundance)]) > 0 & Ccyc.h[4] == 1) {
   write.csv(AnCF[[6]],file = "Results/Carbon/Host_relative_Group/AnCF/AnCF_species.csv")
 }
 
-#CO oxidation宿主统计
+#CO oxidation
 if (rowSums(C.abundance[5,2:ncol(C.abundance)]) > 0 & Ccyc.h[5] == 1) {
   dir.create("Results/Carbon/Host_relative_Group/COo")
   COo <- COo(Gene,tax,abundance,group)
@@ -232,7 +231,7 @@ if (rowSums(C.abundance[5,2:ncol(C.abundance)]) > 0 & Ccyc.h[5] == 1) {
   write.csv(COo[[6]],file = "Results/Carbon/Host_relative_Group/COo/COo_species.csv")
 }
 
-#Fermentation宿主统计
+#Fermentation
 if (rowSums(C.abundance[6,2:ncol(C.abundance)]) > 0 & Ccyc.h[6] == 1) {
   dir.create("Results/Carbon/Host_relative_Group/Fer")
   Fer <- Fer(Gene,tax,abundance,group)
@@ -244,7 +243,7 @@ if (rowSums(C.abundance[6,2:ncol(C.abundance)]) > 0 & Ccyc.h[6] == 1) {
   write.csv(Fer[[6]],file = "Results/Carbon/Host_relative_Group/Fer/Fer_species.csv")
 }
 
-#Methanogenesis宿主统计
+#Methanogenesis
 #if (rowSums(C.abundance[7,2:ncol(C.abundance)]) > 0 & Ccyc.h[7] == 1) {
 #  dir.create("Results/Carbon/Host_relative_Group/Meth")
 #  Meth <- Meth(Gene,tax,abundance,group)
@@ -256,7 +255,7 @@ if (rowSums(C.abundance[6,2:ncol(C.abundance)]) > 0 & Ccyc.h[6] == 1) {
 #  write.csv(Meth[[6]],file = "Results/Carbon/Host_relative_Group/Meth/Meth_species.csv")
 #}
 ```
-## 碳循环宿主统计结果的可视化
+## Visualization of host-associated microbiota
 ```{r}
 #Aerobic C fixation
 if (rowSums(C.abundance[1,2:ncol(C.abundance)]) > 0 & Ccyc.h[1] == 1) {
