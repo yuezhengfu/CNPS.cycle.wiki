@@ -600,7 +600,7 @@ pheatmap(df,fontsize = 30,cluster_rows = FALSE,fontface = "bold",cluster_cols = 
          display_numbers = df1,number_color = "black",border_color = "black",
          filename = "Results/Carbon/Host_relative_Group/Legend_relative_Group.pdf",width = 7,height = 2)
 ```
-## 碳循环β多样性分析及可视化
+## β-diversity analysis and visualization of the carbon cycle
 ```{r}
 cbbPalette <- c("#B2182B","#56B4E9","#E69F00","#009E73","#F0E442","#0072B2",
                 "#D55E00","#CC79A7","#CC6666","#9999CC","#66CC99","#99999",
