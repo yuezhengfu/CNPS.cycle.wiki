@@ -21,23 +21,23 @@ data(tax)
 data(abundance)
 ```
 
-# 数据预处理
+#Data Preprocessing
 ```{r}
-#去除ko中最后一列Description信息，若无则省略
+#Remove the last column 'Description' from the 'ko' data
 ko <- ko[,-ncol(ko)]
-#将第一列设为行名，若已设则省略
+#Set the first column as row names
 rownames(ko) <- ko[,1]
 ko <- ko[,-1]
-#将所有列数值转化为数值型
+#Convert all column values to numeric type
 for (i in 1:ncol(ko)) {
   ko[,i] <- as.numeric(ko[,i])
 }
 
-#计算分组数量和样品数量
+#Calculate the number of groups and the number of samples
 Group_numb <- length(unique(group[,2]))
 Sample_numb <- length(unique(group[,1]))
 
-#删除重复数据，并按“Entry”列对其进行分组和数据转置
+#Remove duplicate data, and group and transpose it based on the 'Entry' column
 Gene <- Gene[!duplicated(Gene[,1:2]),1:2]
 Gene <- Gene %>%
   group_by(Entry) %>%
@@ -46,26 +46,26 @@ Gene <- Gene %>%
               values_from = GeneID) %>%
   select(-index)
 
-#修改tax的列名称
+#Modify the column names for the 'tax' column
 colnames(tax) <- c("V1","V2")
-#删除V2列中与".*;k__"匹配的字符串
+#Remove strings in column 'V2' that match '.*;k__'
 tax$V2 <- gsub(".*;k__","",tax$V2)
-#tax数据框V2列中的每个元素的开头添加“k__”
+#Prepend 'k__' to the beginning of each element in the 'V2' column of the tax data frame
 tax$V2 <- paste("k__",tax$V2)
 
-#将第一列设为行名，若已设则省略
+#Set the first column as row names
 rownames(abundance) <- abundance[,1]
 abundance <- abundance[,-1]
-#将所有列数值转化为数值型
+#Convert all columns to numeric type
 for (i in 1:ncol(abundance)) {
   abundance[,i] <- as.numeric(abundance[,i])
 }
-#在abundance数据的第一列添加和行名相同的列
+#Add a column in the abundance data with the same values as the row names in the first column
 abundance$V1 <- rownames(abundance)
 abundance <- abundance[,c("V1",colnames(abundance)[1:(ncol(abundance)-1)])]
 ```
 
-# 创建文件夹
+# Create directory
 ```{r}
 dir.create("Results")
 dir.create("Results/Carbon")
