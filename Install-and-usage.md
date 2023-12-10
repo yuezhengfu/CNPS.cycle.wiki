@@ -1,23 +1,23 @@
-# 安装CNPS.cycle包
+# Install
 ```{r}
 library(devtools) 
 install_github("yuezhengfu/CNPS.cycle")
 ```
 
-# 加载包和数据
+# Library R package and data
 ```{r}
-#加载包
+#Library CNPS.cycle
 library(CNPS.cycle)
-#导入内置数据
-#含样品丰度信息的KEGG功能注释结果，行名为Entry号，最后一列为Description
+#Import data
+#The KEGG annotation data containing sample abundance information
 data(ko)
-#样品分组文件
+#Group data
 data(group)
-#KEGG功能基因分组文件,包括GeneID、Entry和Pathway等信息
+#KEGG grouping data, including information such as GeneID, Entry, and Pathway
 data(Gene)
-#物种注释结果，包括GeneID和Taxonomy等信息
+#NR annotation data
 data(tax)
-#GeneID在各样品中的丰度结果
+#Abundance data of GeneID 
 data(abundance)
 ```
 
