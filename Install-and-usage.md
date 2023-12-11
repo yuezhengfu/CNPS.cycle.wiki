@@ -1932,9 +1932,9 @@ result[[5]]
 dev.off()
 ```
 # P cycle
-## 提取与P cycle有关的子数据
+## Extract sub-data
 ```{r}
-#与P cycle有关的KO号
+#KO numbers related to the phosphorus cycle
 P <- c("K07636","K07657","K07658","K07768","K07776")
 #提取P cycle有关的KO丰度信息表
 P.ko <- ko[rownames(ko) %in% P,]
