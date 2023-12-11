@@ -1936,15 +1936,15 @@ dev.off()
 ```{r}
 #KO numbers related to the phosphorus cycle
 P <- c("K07636","K07657","K07658","K07768","K07776")
-#提取P cycle有关的KO丰度信息表
+#Extract abundance information
 P.ko <- ko[rownames(ko) %in% P,]
 write.table(P.ko,file = "Results/Phosphorus/Gene/Abundance/P_cycle_ko_abun.txt",sep = "\t")
-#按照2个磷循环过程合并KO丰度信息表
+#Merge abundance information tables for KO related to the 2 phosphorus cycling processes
 P.abundance <- Pcyc.abundance(ko)
 write.table(P.abundance,file = "Results/Phosphorus/Gene/Abundance/P_cycle_gene_abun.txt",
             sep = "\t",row.names = FALSE)
 ```
-## 按样品分组绘制磷循环丰度热图和差异性检验
+## Generate a heat map of phosphorus cycling abundance grouped by samples and perform differential analysis
 ```{r}
 dir.create("Results/Phosphorus/Gene/Heatmap")
 result <- abun.heatmap.g(P.abundance,group,Group_numb)
@@ -1955,7 +1955,7 @@ dev.off()
 write.table(result[[1]],"Results/Phosphorus/Gene/Heatmap/Diff_P_gene_test.txt",sep = "\t",
             row.names = FALSE)
 ```
-## 磷循环差异基因分析和可视化
+## Differential gene analysis for the phosphorus cycle and visualization
 ```{r}
 dir.create("Results/Phosphorus/Gene/Cycle image")
 result <- fold.change(P.abundance,group)
@@ -1966,12 +1966,12 @@ pdf(file = "Results/Phosphorus/Gene/Cycle image/Gene_fold_change.pdf",
 result[[3]]
 dev.off()
 ```
-## 磷循环模式图可视化
+## Visualization of the phosphorus cycle pathway diagram
 ```{r}
-#提取2个磷循环类别的热图子集
+#Subset of the heat map for the 2 categories of the phosphorus cycle
 RB <- result[[2]] + ylim("PhoR-PhoB system")
 X3 <- result[[2]] + ylim("SenX3-RegX3 system")
-#绘制磷循环模式图
+#The phosphorus cycle pathway diagram
 P.img <- system.file("data", "Pcyc.pdf", package = "CNPS.cycle")
 pdf("Results/Phosphorus//Gene/Cycle image/P_cyc_fold_change.pdf",width = 13,height = 7)
 gg <- ggplot()
@@ -1986,15 +1986,14 @@ if (rowSums(P.abundance[2,2:ncol(P.abundance)]) > 0) {
 }
 dev.off()
 ```
-## 磷循环基因宿主微生物的相对丰度统计
+## Relative abundance analysis of host-associated microbiota
 ```{r}
-#检查输入数据中是否存在来自预定义类别的磷循环基因 ID
-#返回一个二进制向量，指示每个类别存在 (1) 或不存在 (0)
+
 Pcyc.h <- Pcyc.host(Gene)
 
 dir.create("Results/Phosphorus/Host_relative_Group")
 
-#PhoR-PhoB system宿主统计
+#PhoR-PhoB system
 if (rowSums(P.abundance[1,2:ncol(P.abundance)]) > 0 & Pcyc.h[1] == 1) {
   dir.create("Results/Phosphorus/Host_relative_Group/RB")
   RB <- RB(Gene,tax,abundance,group)
@@ -2006,7 +2005,7 @@ if (rowSums(P.abundance[1,2:ncol(P.abundance)]) > 0 & Pcyc.h[1] == 1) {
   write.csv(RB[[6]],file = "Results/Phosphorus/Host_relative_Group/RB/RB_species.csv")
 }
 
-#SenX3-RegX3 system宿主统计
+#SenX3-RegX3 system
 if (rowSums(P.abundance[2,2:ncol(P.abundance)]) > 0 & Pcyc.h[2] == 1) {
   dir.create("Results/Phosphorus/Host_relative_Group/X3")
   X3 <- X3(Gene,tax,abundance,group)
@@ -2018,7 +2017,7 @@ if (rowSums(P.abundance[2,2:ncol(P.abundance)]) > 0 & Pcyc.h[2] == 1) {
   write.csv(X3[[6]],file = "Results/Phosphorus/Host_relative_Group/X3/X3_species.csv")
 }
 ```
-## 磷循环宿主统计结果的可视化
+## Visualization of host-associated microbiota
 ```{r}
 #PhoR-PhoB system
 if (rowSums(P.abundance[1,2:ncol(P.abundance)]) > 0 & Pcyc.h[1] == 1) {
@@ -2128,7 +2127,7 @@ pheatmap(df,fontsize = 30,cluster_rows = FALSE,fontface = "bold",cluster_cols = 
          display_numbers = df1,number_color = "black",border_color = "black",
          filename = "Results/Phosphorus/Host_relative_Group/Legend_relative_Group.pdf",width = 7,height = 2)
 ```
-## 磷循环β多样性分析及可视化
+## β-diversity analysis and visualization of the phosphorus cycle
 ```{r}
 cbbPalette <- c("#B2182B","#56B4E9","#E69F00","#009E73","#F0E442","#0072B2",
                 "#D55E00","#CC79A7","#CC6666","#9999CC","#66CC99","#99999",
