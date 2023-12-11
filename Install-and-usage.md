@@ -2180,24 +2180,24 @@ result[[5]]
 dev.off()
 ```
 # S cycle
-## 提取与S cycle有关的子数据
+## Extract sub-data
 ```{r}
-#与S cycle有关的KO号
+#KO numbers related to the sulfur cycle
 S <- c("K00956","K00957","K00955","K00860","K00390","K00380","K00381","K00392",
        "K00958","K00988","K00394","K00395","K11180","K11181","K17222","K17223",
        "K17224","K17225","K17226","K17227","K17229","K17230","K17218","K08352",
        "K08354","K04091","K00299","K16968","K16969","K15762","K15765","K03119",
        "K00456","K17217","K02045","K02046","K02047","K02048","K15551","K15552",
        "K10831","K15553","K15554","K15555","K01739","K10764","K01738","K17228")
-#提取S cycle有关的KO丰度信息表
+#Extract abundance information
 S.ko <- ko[rownames(ko) %in% S,]
 write.table(S.ko,file = "Results/Sulfur/Gene/Abundance/S_cycle_ko_abun.txt",sep = "\t")
-#按照15个硫循环过程合并KO丰度信息表
+#Merge abundance information tables for KO related to the 15 sulfur cycling processes
 S.abundance <- Scyc.abundance(ko)
 write.table(S.abundance,file = "Results/Sulfur/Gene/Abundance/S_cycle_gene_abun.txt",
             sep = "\t",row.names = FALSE)
 ```
-## 按样品分组绘制硫循环丰度热图和差异性检验
+## Generate a heat map of sulfur cycling abundance grouped by samples and perform differential analysis
 ```{r}
 dir.create("Results/Sulfur/Gene/Heatmap")
 result <- abun.heatmap.g(S.abundance,group,Group_numb)
@@ -2208,7 +2208,7 @@ dev.off()
 write.table(result[[1]],"Results/Sulfur/Gene/Heatmap/Diff_S_gene_test.txt",sep = "\t",
             row.names = FALSE)
 ```
-## 硫循环差异基因分析和可视化
+## Differential gene analysis for the sulfur cycle and visualization
 ```{r}
 dir.create("Results/Sulfur/Gene/Cycle image")
 result <- fold.change(S.abundance,group)
@@ -2219,9 +2219,9 @@ pdf(file = "Results/Sulfur/Gene/Cycle image/Gene_fold_change.pdf",
 result[[3]]
 dev.off()
 ```
-## 硫循环模式图可视化
+## Visualization of the sulfur cycle pathway diagram
 ```{r}
-#提取15个硫循环类别的热图子集
+#Subset of the heat map for the 15 categories of the sulfur cycle
 ARS.SO4.APS <- result[[2]] + ylim("Assimilatory sulfate reduction, sulfate to APS")
 ARS.APS.PAPS <- result[[2]] + ylim("Assimilatory sulfate reduction, APS to PAPS")
 ARS.PAPS.SO3 <- result[[2]] + ylim("Assimilatory sulfate reduction, PAPS to sulfite")
@@ -2237,7 +2237,7 @@ SM <- result[[2]] + ylim("Sulfur mineralization")
 SU.SO4 <- result[[2]] + ylim("Sulfate uptake")
 SU.SO3 <- result[[2]] + ylim("Sulfite uptake")
 SA <- result[[2]] + ylim("Sulfur assimilation")
-#绘制硫循环模式图
+#The sulfur cycle pathway diagram
 S.img <- system.file("data", "Scyc.pdf", package = "CNPS.cycle")
 pdf("Results/Sulfur/Gene/Cycle image/S_cyc_fold_change.pdf",width = 13,height = 7)
 gg <- ggplot()
@@ -2304,15 +2304,14 @@ if (rowSums(S.abundance[15,2:ncol(S.abundance)]) > 0) {
 }
 dev.off()
 ```
-## 硫循环基因宿主微生物的相对丰度统计
+## Relative abundance analysis of host-associated microbiota
 ```{r}
-#检查输入数据中是否存在来自预定义类别的硫循环基因 ID
-#返回一个二进制向量，指示每个类别存在 (1) 或不存在 (0)
+
 Scyc.h <- Scyc.host(Gene)
 
 dir.create("Results/Sulfur/Host_relative_Group")
 
-#ARS.SO4.APS宿主统计
+#ARS.SO4.APS
 if (rowSums(S.abundance[1,2:ncol(S.abundance)]) > 0 & Scyc.h[1] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/ARS.SO4.APS")
   ARS.SO4.APS <- ARS.SO4.APS(Gene,tax,abundance,group)
@@ -2324,7 +2323,7 @@ if (rowSums(S.abundance[1,2:ncol(S.abundance)]) > 0 & Scyc.h[1] == 1) {
   write.csv(ARS.SO4.APS[[6]],file = "Results/Sulfur/Host_relative_Group/ARS.SO4.APS/ARS.SO4.APS_species.csv")
 }
 
-#ARS.APS.PAPS宿主统计
+#ARS.APS.PAPS
 if (rowSums(S.abundance[2,2:ncol(S.abundance)]) > 0 & Scyc.h[2] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/ARS.APS.PAPS")
   ARS.APS.PAPS <- ARS.APS.PAPS(Gene,tax,abundance,group)
@@ -2336,7 +2335,7 @@ if (rowSums(S.abundance[2,2:ncol(S.abundance)]) > 0 & Scyc.h[2] == 1) {
   write.csv(ARS.APS.PAPS[[6]],file = "Results/Sulfur/Host_relative_Group/ARS.APS.PAPS/ARS.APS.PAPS_species.csv")
 }
 
-#ARS.PAPS.SO3宿主统计
+#ARS.PAPS.SO3
 if (rowSums(S.abundance[3,2:ncol(S.abundance)]) > 0 & Scyc.h[3] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/ARS.PAPS.SO3")
   ARS.PAPS.SO3 <- ARS.PAPS.SO3(Gene,tax,abundance,group)
@@ -2348,7 +2347,7 @@ if (rowSums(S.abundance[3,2:ncol(S.abundance)]) > 0 & Scyc.h[3] == 1) {
   write.csv(ARS.PAPS.SO3[[6]],file = "Results/Sulfur/Host_relative_Group/ARS.PAPS.SO3/ARS.PAPS.SO3_species.csv")
 }
 
-#ARS.SO3.H2S宿主统计
+#ARS.SO3.H2S
 if (rowSums(S.abundance[4,2:ncol(S.abundance)]) > 0 & Scyc.h[4] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/ARS.SO3.H2S")
   ARS.SO3.H2S <- ARS.SO3.H2S(Gene,tax,abundance,group)
@@ -2360,7 +2359,7 @@ if (rowSums(S.abundance[4,2:ncol(S.abundance)]) > 0 & Scyc.h[4] == 1) {
   write.csv(ARS.SO3.H2S[[6]],file = "Results/Sulfur/Host_relative_Group/ARS.SO3.H2S/ARS.SO3.H2S_species.csv")
 }
 
-#DRS.SO4.APS宿主统计
+#DRS.SO4.APS
 if (rowSums(S.abundance[5,2:ncol(S.abundance)]) > 0 & Scyc.h[5] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/DRS.SO4.APS")
   DRS.SO4.APS <- DRS.SO4.APS(Gene,tax,abundance,group)
@@ -2372,7 +2371,7 @@ if (rowSums(S.abundance[5,2:ncol(S.abundance)]) > 0 & Scyc.h[5] == 1) {
   write.csv(DRS.SO4.APS[[6]],file = "Results/Sulfur/Host_relative_Group/DRS.SO4.APS/DRS.SO4.APS_species.csv")
 }
 
-#DRS.APS.SO3宿主统计
+#DRS.APS.SO3
 #if (rowSums(S.abundance[6,2:ncol(S.abundance)]) > 0 & Scyc.h[6] == 1) {
 #  dir.create("Results/Sulfur/Host_relative_Group/DRS.APS.SO3")
 #  DRS.APS.SO3 <- DRS.APS.SO3(Gene,tax,abundance,group)
@@ -2384,7 +2383,7 @@ if (rowSums(S.abundance[5,2:ncol(S.abundance)]) > 0 & Scyc.h[5] == 1) {
 #  write.csv(DRS.APS.SO3[[6]],file = "Results/Sulfur/Host_relative_Group/DRS.APS.SO3/DRS.APS.SO3_species.csv")
 #}
 
-#DRS.SO3.H2S宿主统计
+#DRS.SO3.H2S
 #if (rowSums(S.abundance[7,2:ncol(S.abundance)]) > 0 & Scyc.h[7] == 1) {
 #  dir.create("Results/Sulfur/Host_relative_Group/DRS.SO3.H2S")
 #  DRS.SO3.H2S <- DRS.SO3.H2S(Gene,tax,abundance,group)
@@ -2396,7 +2395,7 @@ if (rowSums(S.abundance[5,2:ncol(S.abundance)]) > 0 & Scyc.h[5] == 1) {
 #  write.csv(DRS.SO3.H2S[[6]],file = "Results/Sulfur/Host_relative_Group/DRS.SO3.H2S/DRS.SO3.H2S_species.csv")
 #}
 
-#SOX宿主统计
+#SOX
 if (rowSums(S.abundance[8,2:ncol(S.abundance)]) > 0 & Scyc.h[8] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/SOX")
   SOX <- SOX(Gene,tax,abundance,group)
@@ -2408,7 +2407,7 @@ if (rowSums(S.abundance[8,2:ncol(S.abundance)]) > 0 & Scyc.h[8] == 1) {
   write.csv(SOX[[6]],file = "Results/Sulfur/Host_relative_Group/SOX/SOX_species.csv")
 }
 
-#SC.H2S.S宿主统计
+#SC.H2S.S
 if (rowSums(S.abundance[9,2:ncol(S.abundance)]) > 0 & Scyc.h[9] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/SC.H2S.S")
   SC.H2S.S <- SC.H2S.S(Gene,tax,abundance,group)
@@ -2420,7 +2419,7 @@ if (rowSums(S.abundance[9,2:ncol(S.abundance)]) > 0 & Scyc.h[9] == 1) {
   write.csv(SC.H2S.S[[6]],file = "Results/Sulfur/Host_relative_Group/SC.H2S.S/SC.H2S.S_species.csv")
 }
 
-#SC.H2S.Sn宿主统计
+#SC.H2S.Sn
 if (rowSums(S.abundance[10,2:ncol(S.abundance)]) > 0 & Scyc.h[10] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/SC.H2S.Sn")
   SC.H2S.Sn <- SC.H2S.Sn(Gene,tax,abundance,group)
@@ -2432,7 +2431,7 @@ if (rowSums(S.abundance[10,2:ncol(S.abundance)]) > 0 & Scyc.h[10] == 1) {
   write.csv(SC.H2S.Sn[[6]],file = "Results/Sulfur/Host_relative_Group/SC.H2S.Sn/SC.H2S.Sn_species.csv")
 }
 
-#SC.T.H2S宿主统计
+#SC.T.H2S
 #if (rowSums(S.abundance[11,2:ncol(S.abundance)]) > 0 & Scyc.h[11] == 1) {
 #  dir.create("Results/Sulfur/Host_relative_Group/SC.T.H2S")
 #  SC.T.H2S <- SC.T.H2S(Gene,tax,abundance,group)
@@ -2444,7 +2443,7 @@ if (rowSums(S.abundance[10,2:ncol(S.abundance)]) > 0 & Scyc.h[10] == 1) {
 #  write.csv(SC.T.H2S[[6]],file = "Results/Sulfur/Host_relative_Group/SC.T.H2S/SC.T.H2S_species.csv")
 #}
 
-#SM宿主统计
+#SM
 if (rowSums(S.abundance[12,2:ncol(S.abundance)]) > 0 & Scyc.h[12] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/SM")
   SM <- SM(Gene,tax,abundance,group)
@@ -2456,7 +2455,7 @@ if (rowSums(S.abundance[12,2:ncol(S.abundance)]) > 0 & Scyc.h[12] == 1) {
   write.csv(SM[[6]],file = "Results/Sulfur/Host_relative_Group/SM/SM_species.csv")
 }
 
-#SU.SO4宿主统计
+#SU.SO4
 if (rowSums(S.abundance[13,2:ncol(S.abundance)]) > 0 & Scyc.h[13] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/SU.SO4")
   SU.SO4 <- SU.SO4(Gene,tax,abundance,group)
@@ -2468,7 +2467,7 @@ if (rowSums(S.abundance[13,2:ncol(S.abundance)]) > 0 & Scyc.h[13] == 1) {
   write.csv(SU.SO4[[6]],file = "Results/Sulfur/Host_relative_Group/SU.SO4/SU.SO4_species.csv")
 }
 
-#SU.SO3宿主统计
+#SU.SO3
 if (rowSums(S.abundance[14,2:ncol(S.abundance)]) > 0 & Scyc.h[14] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/SU.SO3")
   SU.SO3 <- SU.SO3(Gene,tax,abundance,group)
@@ -2480,7 +2479,7 @@ if (rowSums(S.abundance[14,2:ncol(S.abundance)]) > 0 & Scyc.h[14] == 1) {
   write.csv(SU.SO3[[6]],file = "Results/Sulfur/Host_relative_Group/SU.SO3/SU.SO3_species.csv")
 }
 
-#SA宿主统计
+#SA
 if (rowSums(S.abundance[15,2:ncol(S.abundance)]) > 0 & Scyc.h[15] == 1) {
   dir.create("Results/Sulfur/Host_relative_Group/SA")
   SA <- SA(Gene,tax,abundance,group)
@@ -2492,7 +2491,7 @@ if (rowSums(S.abundance[15,2:ncol(S.abundance)]) > 0 & Scyc.h[15] == 1) {
   write.csv(SA[[6]],file = "Results/Sulfur/Host_relative_Group/SA/SA_species.csv")
 }
 ```
-## 硫循环宿主统计结果的可视化
+## Visualization of host-associated microbiota
 ```{r}
 #ARS.SO4.APS
 if (rowSums(S.abundance[1,2:ncol(S.abundance)]) > 0 & Scyc.h[1] == 1) {
@@ -3213,7 +3212,7 @@ pheatmap(df,fontsize = 30,cluster_rows = FALSE,fontface = "bold",cluster_cols = 
          display_numbers = df1,number_color = "black",border_color = "black",
          filename = "Results/Sulfur/Host_relative_Group/Legend_relative_Group.pdf",width = 7,height = 2)
 ```
-## 硫循环β多样性分析及可视化
+## β-diversity analysis and visualization of the sulfur cycle
 ```{r}
 cbbPalette <- c("#B2182B","#56B4E9","#E69F00","#009E73","#F0E442","#0072B2",
                 "#D55E00","#CC79A7","#CC6666","#9999CC","#66CC99","#99999",
