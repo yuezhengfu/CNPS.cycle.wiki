@@ -1,5 +1,14 @@
 # Install
 ```{r}
+#Local installation (recommended, R ≥ 4.2.0)
+1.Download "pkgs_local.zip" your local computer from https://github.com/yuezhengfu/CNPS.cycle/releases/download/V1.0.0/pkgs_local.zip
+2.Unzip the `pkgs_local.zip` file and set it as the current working directory.
+3.install.packages("CNPSInstaller_0.1.1.zip", repos = NULL)
+4.library("CNPSInstaller")
+5.CNPS_Installer(use_local = T ) #Install dependencies
+6.CNPS_Install(use_local = T,pkg_type = "default" )
+
+#Online installation (R ≥ 4.2.0)
 library(devtools) 
 install_github("yuezhengfu/CNPS.cycle")
 ```
